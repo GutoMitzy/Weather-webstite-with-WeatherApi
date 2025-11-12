@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previsão do Tempo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+    <div class="weather-map">
+        <main class="map-container">
+            <section class="map-panel">
+                <h3 class="map-title">Mapa Meteorológico</h3>
+                <div class="map-content">
+                    <div class="map-content">
+                        <div id="map"></div> 
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="weather-app">
+        <header class="search-section">
+            <h1>PREVISÃO DO TEMPO</h1>
+            <div class="search-box">
+                <div class="autocomplete">
+                    <input type="text" id="city-input" placeholder="Digite o nome da cidade..." autocomplete="off">
+                    <ul id="suggestions" class="suggestions"></ul>
+                </div>
+                <button onclick="mostraPrevisao(); createForecast(); showAstronomy()" id="search-button" class="custom-button">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="weather-container">
+            <section id="forecast-container" class="forecast-panel"></section>
+
+            <section class="main-weather-card">
+                <div class="location-info">
+                    <h1 id="local" class = "local-label">?</h1>
+                    <span id="city" class="city-name-part">?</span>
+                    <span id="country" class="country-name-part">?</span>
+                    <p id="time" class="time-zone-info">?</p>
+                </div>
+                
+                <div class="temp-condition">
+                    <img id="condition-icon" src="">
+                    <span id="temp" class="current-temp">?</span>
+                    <p id="condition" class="condition-text">?</p>
+                </div>
+
+                <div class="feel-like">
+                    Sensação Térmica: <span id="feelslike">?</span>
+                </div>
+            </section>
+
+            <section class="details-panel">
+                <h3 class="panel-title">Detalhes do Dia</h3>
+
+                <div class="detail-grid">
+
+                    <div class="detail-item">
+                        <i class="fas fa-tint icon-blue"></i>
+                        <p>Umidade</p>
+                        <span id="humidity" class="detail-value">?</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <i class="fas fa-wind icon-gray"></i>
+                        <p>Vento</p>
+                        <span id="wind" class="detail-value">?</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <i class="fas fa-sun icon-yellow"></i>
+                        <p>Índice UV</p>
+                        <span id="uv" class="detail-value">?</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <i class="fas fa-cloud icon-white"></i>
+                        <p>Dia/Noite</p>
+                        <span id="day" class="detail-value">?</span>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="extra-panel">
+                <h3 class="extra-title">?????</h3>
+                <div class="extra-content">
+                    <div class="extra-item">
+                        <span class="extra-label">?</span>
+                        <span class="extra-value">?</span>
+                    </div>
+                    <div class="extra-item">
+                        <span class="extra-label">?</span>
+                        <span class="extra-value">?</span>
+                    </div>
+                    <div class="extra-item">
+                        <span class="extra-label">?</span>
+                        <span class="extra-value">?</span>
+                    </div>
+                    <div class="extra-item">
+                        <span class="extra-label">?</span>
+                        <span class="extra-value">?</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="astro-panel">
+                <h3 class="astro-title">Ciclo Solar/Lunar</h3>
+                <div class="astro-content">
+                    <div class="astro-card moon-phase">
+                        <div class="astro-icon">
+                            <i class="fas fa-moon"></i>
+                        </div>
+                        <p class="astro-label">Fase da Lua</p>
+                        <span id="moon_phase" class="astro-value">?</span>
+                    </div>
+                    <div class="astro-card sunrise">
+                        <div class="astro-icon sun-rise">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <p class="astro-label">Nascer do Sol</p>
+                        <span id="sunrise" class="astro-value">?</span>
+                    </div>
+                    <div class="astro-card sunset">
+                        <div class="astro-icon sun-set">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <p class="astro-label">Pôr do Sol</p>
+                        <span id="sunset" class="astro-value">?</span>
+                    </div>
+                </div>
+            </section>
+
+            <div class="credits" style="grid-column: 3; grid-row: 1; justify-self: center; margin-top:660px">   
+                <a title="Free Weather API"><img src='//cdn.weatherapi.com/v4/images/weatherapi_logo.png' alt="Weather data by WeatherAPI.com" border="0"></a>
+            </div>
+
+            <div class="credits" style="grid-column: 3; grid-row: 1; align-self: end; justify-self: center;">
+                Powered by <a href="https://www.weatherapi.com/" title="Free Weather API">WeatherAPI.com</a>
+            </div>
+
+        </main>
+    </div>
+    <script src="env/config.js"></script>
+    <script src="js/weatherInfo.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/weatherForecast.js"></script>
+    <script src="js/forecastApp.js"></script>
+    <script src="js/astronomy.js"></script>
+    <script src="js/astronomyApp.js"></script>
+    <script src="js/alerts.js"></script>
+    <script src="js/map.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/autocomplete.js"></script>
+    </body>
+</html>
